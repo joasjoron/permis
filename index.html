@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Révise le code de la route : QCM type examen avec explications, examens blancs de 40 questions, cours sur les 10 thèmes officiels.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Code Permis">
+  <title>Code Permis – Révise ton code de la route</title>
+  <meta name="claude:search" content="Application mobile de révision du code de la route français. On y répond à des QCM type examen avec explication de chaque réponse, on passe des examens blancs de 40 questions chronométrés, on lit des fiches de cours et on consulte une galerie de panneaux animés. Interface sombre ou claire avec route, voiture et feux animés.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="icon-btn" id="backBtn" aria-label="Retour" hidden>
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <h1 id="pageTitle">Code Permis</h1>
+      <button class="icon-btn" id="themeBtn" aria-label="Changer de thème">
+        <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
+      </button>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    <nav class="tabbar" id="tabbar">
+      <button data-route="home" class="tab active"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></button>
+      <button data-route="train" class="tab"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span>QCM</span></button>
+      <button data-route="course" class="tab"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Cours</span></button>
+      <button data-route="signs" class="tab"><svg viewBox="0 0 24 24"><path d="M12 2l10 18H2z"/></svg><span>Panneaux</span></button>
+      <button data-route="stats" class="tab"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progrès</span></button>
+    </nav>
+  </div>
+
+  <div id="confetti" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
+
+  <script src="signs.js"></script>
+  <script src="questions.js"></script>
+  <script src="course.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
